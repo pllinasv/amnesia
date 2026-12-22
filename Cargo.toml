@@ -1,6 +1,6 @@
 [package]
 name = "cc-amnesia"
-version = "0.1.0"
+version = "0.1.1"
 edition = "2024"
 rust-version = "1.88"
 description = "See what Claude Code forgot when it compacted your session"
@@ -9,6 +9,7 @@ repository = "https://github.com/pllinasv/amnesia"
 keywords = ["claude", "claude-code", "context", "tui", "compaction"]
 categories = ["command-line-utilities", "development-tools"]
 readme = "README.md"
+exclude = ["assets/demo.gif", ".github"]
 
 [[bin]]
 name = "amnesia"

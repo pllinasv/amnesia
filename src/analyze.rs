@@ -432,6 +432,15 @@ fn mentions(haystack: &str, needle: &str) -> bool {
     })
 }
 
+/// "3. Files" is about files. Its number must not match a "3" someone asked for.
+fn without_number(line: &str) -> &str {
+    let rest = line.trim_start_matches(|c: char| c.is_ascii_digit());
+    match rest.strip_prefix(". ").or_else(|| rest.strip_prefix(") ")) {
+        Some(text) if rest.len() < line.len() => text,
+        _ => line,
+    }
+}
+
 struct Matcher {
     passages: Vec<(String, HashSet<String>)>,
     everything: HashSet<String>,
@@ -442,7 +451,7 @@ impl Matcher {
     fn new(summary: &str, drafts: &[Draft]) -> Self {
         let lines: Vec<String> = summary
             .lines()
-            .map(|l| clean(l.trim()))
+            .map(|l| clean(without_number(l.trim())))
             .filter(|l| !l.is_empty())
             .collect();
         // Long lines hold several points, so compare with their sentences too.
@@ -777,6 +786,20 @@ mod tests {
             vec![human("Never modify the billing schema.")],
         );
         assert_eq!(r.items[0].status, Status::Unclear);
+    }
+
+    #[test]
+    fn list_numbers_are_not_answers() {
+        assert_eq!(without_number("3. Files"), "Files");
+        assert_eq!(without_number("3.5 seconds"), "3.5 seconds");
+        assert_eq!(without_number(". odd"), ". odd");
+        let answer = Event::Answer {
+            uuid: "a".into(),
+            question: "Should partial refunds be allowed?".into(),
+            answer: "Yes, up to 3 per order".into(),
+        };
+        let summary = "1. Intent\n- Refunds API\n3. Files:\n- handler.py: POST /orders/refunds";
+        assert_ne!(run(summary, vec![answer]).items[0].status, Status::Kept);
     }
 
     #[test]

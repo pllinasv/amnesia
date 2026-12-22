@@ -6,21 +6,7 @@ When a session gets long, Claude Code replaces the conversation with a summary. 
 logs already on your disk and shows what the summary kept, what it lost, and how many files Claude
 opened again afterwards. It runs offline and never changes your logs.
 
-```
- amnesia   shop-api  Add refunds to the orders API
-  #1 214k→12k   #2 188k→9k
-  3 missing  2 unclear  8 kept   auto 2026-01-15 09:18 UTC
-
-┌ Forgotten ────────────────────────────────┐┌ Compare ──────────────────────────────────┐
-│ ✗ rule     The refund flag must stay disa ││ BEFORE                                    │
-│ ✗ file     /home/dev/shop-api/config/feat ││ Never edit files under db/migrations, the │
-│ ✗ failure  Run idempotency tests → Integr ││ DBA team owns them.                       │
-│ ~ rule     Never edit files under db/migr ││                                           │
-│ ~ rule     Don't use floats for money any ││ CLOSEST IN THE SUMMARY                    │
-│                                           ││ - Files under db/migrations are owned by  │
-│                                           ││ the DBA team.                             │
-└───────────────────────────────────────────┘└───────────────────────────────────────────┘
-```
+![Browsing a compacted session: each rule, file and failed attempt is marked missing, unclear or kept, next to the closest text in the summary](assets/demo.gif)
 
 That session is made up. Run `amnesia demo` to try it.
 
@@ -57,7 +43,9 @@ amnesia report 87f5 -n 2   # second compaction of the session starting with 87f5
 amnesia report --restore   # a note with the missing details, to paste into Claude
 ```
 
-In the interface, `c` copies the missing details as a note you can paste back into the session.
+In the interface, `c` copies the missing details as a note you can paste back into the session. Press `s`
+for stats and `?` for all keys. It uses your terminal's own colours, so it follows light and dark
+themes.
 
 `amnesia stats` prints counts only, never text, file names or project names. `amnesia report` prints
 your own messages, so read it before sharing.

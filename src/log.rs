@@ -410,11 +410,9 @@ mod tests {
         let s = crate::demo();
         assert_eq!(s.compactions.len(), 2);
         assert_eq!(s.project, "shop-api");
-        assert!(
-            s.compactions[0].events.iter().any(
-                |e| matches!(e, Event::Human { text, .. } if text.contains("queued while busy"))
-            )
-        );
+        assert!(s.compactions[0].events.iter().any(
+            |e| matches!(e, Event::Human { text, .. } if text.contains("until Marta signs off"))
+        ));
         assert!(
             s.compactions[0]
                 .events

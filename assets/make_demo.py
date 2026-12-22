@@ -40,7 +40,7 @@ edit("src/refunds/handler.py")
 edit("src/refunds/models.py")
 edit("tests/test_refunds.py")
 edit("config/feature_flags.yaml")
-queued("The refund flag must stay disabled in production until Marta signs off (queued while busy).")
+queued("The refund flag must stay disabled in production until Marta signs off.")
 tool("Bash", {"command": "pytest tests/test_refunds.py -k idempotency", "description": "Run idempotency tests"},
      "Exit code 1\nIntegrityError: duplicate key value violates unique constraint refunds_order_id_key", True)
 human("Always return 409 when the same idempotency key is sent twice.")

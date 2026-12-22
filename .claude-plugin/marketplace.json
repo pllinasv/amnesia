@@ -1,0 +1,12 @@
+{
+  "name": "amnesia",
+  "description": "See and restore what compaction lost",
+  "owner": { "name": "pllinasv" },
+  "plugins": [
+    {
+      "name": "amnesia",
+      "source": "./",
+      "description": "Brings back what Claude Code lost when it compacted your session"
+    }
+  ]
+}

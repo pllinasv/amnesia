@@ -1,0 +1,8 @@
+{
+  "name": "amnesia",
+  "description": "Brings back what Claude Code lost when it compacted your session",
+  "version": "0.1.1",
+  "author": { "name": "pllinasv" },
+  "repository": "https://github.com/pllinasv/amnesia",
+  "license": "MIT"
+}

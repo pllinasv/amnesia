@@ -4,7 +4,7 @@
 
 When a session gets long, Claude Code replaces the conversation with a summary. `amnesia` reads the
 logs already on your disk and shows what the summary kept, what it lost, and how many files Claude
-opened again afterwards. It runs offline and never changes your logs.
+opened again afterwards. The program runs offline and never changes your logs.
 
 ![Browsing a compacted session: each rule, file and failed attempt is marked missing, unclear or kept, next to the closest text in the summary](assets/demo.gif)
 
@@ -50,6 +50,20 @@ themes.
 `amnesia stats` prints counts only, never text, file names or project names. `amnesia report` prints
 your own messages, so read it before sharing.
 
+## Use it inside Claude Code
+
+The `/amnesia` skill has Claude check the results itself. Claude reads for meaning, so it drops false
+alarms and brings back only what still matters. Install `amnesia` first, make sure it is on your
+`PATH`, then run this in Claude Code:
+
+```
+/plugin install amnesia --marketplace pllinasv/amnesia
+```
+
+After a compaction, type `/amnesia`. It only runs when you ask, and it does not change files.
+
+The details it reads come from your own session and go to Claude like the rest of your conversation.
+
 ## What I found in my logs
 
 I expected Claude Code to lose my instructions. It mostly didn't:
@@ -89,7 +103,7 @@ an issue with the output of `amnesia stats`.
 
 ## Limits
 
-- It compares words, not meaning. "Do not touch the legacy folder" is reported missing if the summary
+- On its own, it compares words, not meaning. The `/amnesia` skill helps with this. "Do not touch the legacy folder" is reported missing if the summary
   says "legacy/ is off limits". The closest passage is always shown so you can judge.
 - If you write in one language and the summary is in another, details may look lost when they are not.
 - "Files changed" covers Claude's edit tools, not files changed by shell commands.

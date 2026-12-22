@@ -42,6 +42,9 @@ enum Command {
         /// Print everything as JSON
         #[arg(long, conflicts_with = "restore")]
         json: bool,
+        /// With --json, leave out what was kept
+        #[arg(long, requires = "json")]
+        lost: bool,
         /// Print a note with the missing details, to paste into the session
         #[arg(long)]
         restore: bool,
@@ -83,8 +86,16 @@ fn main() -> Result<()> {
             session,
             number,
             json,
+            lost,
             restore,
-        }) => report(&sessions, session.as_deref(), number, json, restore),
+        }) => {
+            let format = match (json, restore) {
+                (true, _) => Format::Json { lost },
+                (_, true) => Format::Note,
+                _ => Format::Text,
+            };
+            report(&sessions, session.as_deref(), number, format)
+        }
         Some(Command::Demo) => unreachable!("handled above"),
     }
 }
@@ -112,12 +123,17 @@ fn list(sessions: &[Session]) -> String {
     out
 }
 
+enum Format {
+    Text,
+    Note,
+    Json { lost: bool },
+}
+
 fn report(
     sessions: &[Session],
     id: Option<&str>,
     number: Option<usize>,
-    json: bool,
-    restore: bool,
+    format: Format,
 ) -> Result<()> {
     let id = id.unwrap_or_default();
     let Some(session) = sessions.iter().find(|s| s.id.starts_with(id)) else {
@@ -128,12 +144,15 @@ fn report(
     if number == 0 || number > total {
         bail!("this session has {total} compaction(s), so -n must be 1 to {total}");
     }
-    let r = analyze(&session.compactions[number - 1]);
-    if json {
+    let mut r = analyze(&session.compactions[number - 1]);
+    if let Format::Json { lost } = format {
+        if lost {
+            r.items.retain(|i| i.status != Status::Kept);
+        }
         return print(&(serde_json::to_string_pretty(&r)? + "\n"));
     }
     let missing = r.items.iter().filter(|i| i.status == Status::Missing);
-    if restore {
+    if let Format::Note = format {
         return print(&restore_note(missing));
     }
     let mut out = format!(

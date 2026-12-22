@@ -26,7 +26,21 @@ That session is made up. Run `amnesia demo` to try it.
 
 ## Install
 
-You need [Rust](https://rustup.rs) 1.88 or newer.
+Download the file for your system from the
+[latest release](https://github.com/pllinasv/amnesia/releases/latest), unpack it and run `amnesia`:
+
+| System | File |
+|---|---|
+| Linux | `amnesia-x86_64-unknown-linux-musl.tar.gz` |
+| Linux on ARM | `amnesia-aarch64-unknown-linux-musl.tar.gz` |
+| macOS, Apple silicon | `amnesia-aarch64-apple-darwin.tar.gz` |
+| macOS, Intel | `amnesia-x86_64-apple-darwin.tar.gz` |
+| Windows | `amnesia-x86_64-pc-windows-msvc.zip` |
+
+The binaries are not signed. If macOS blocks a browser download, run
+`xattr -d com.apple.quarantine amnesia` on it.
+
+Or build it with [Rust](https://rustup.rs) 1.88 or newer:
 
 ```bash
 cargo install --git https://github.com/pllinasv/amnesia
